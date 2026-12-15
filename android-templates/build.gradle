@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "com.zercam.assetforgestudio"
+    namespace "com.zercam.auditoriadeappexis"
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.zercam.assetforgestudio"
+        applicationId "com.zercam.auditoriadeappexis"
         minSdk 24
         targetSdk 35
         versionCode 1
