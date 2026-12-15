@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.zercam.assetforgestudio',
+  appId: 'com.zercam.auditoriadeappexis',
   appName: 'PlayStore AssetForge Studio',
   webDir: 'www',
   bundledWebRuntime: false,
