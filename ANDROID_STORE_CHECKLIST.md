@@ -2,7 +2,7 @@
 
 ## 1. Datos oficiales configurados
 - **Nombre de la App:** PlayStore AssetForge Studio
-- **Identificador (Package ID):** `com.zercam.assetforgestudio`
+- **Identificador (Package ID):** `com.zercam.auditoriadeappexis`
 - **Versión:** `1.0.0` (Código interno: `1`)
 - **Android Target SDK:** API 35 (compatible con Google Play)
 - **Política de Privacidad:** Pendiente de completar antes de publicar en Play Console
