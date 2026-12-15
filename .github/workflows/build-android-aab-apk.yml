@@ -1,0 +1,55 @@
+name: Compilar Android APK y AAB (ZERCAM-25)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código del proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configurar Java 21 (JDK para Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar Capacitor y preparar plataforma Android
+        run: |
+          npm init -y || true
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android || true
+          cp -f android-templates/AndroidManifest.xml android/app/src/main/AndroidManifest.xml || true
+          npx cap sync android
+
+      - name: Compilar APK de prueba (instalable en teléfono)
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Compilar AAB oficial (Google Play Store)
+        working-directory: android
+        run: ./gradlew bundleRelease
+
+      - name: Publicar archivo .APK descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-android-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: Publicar archivo .AAB para Google Play
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-google-play-aab
+          path: android/app/build/outputs/bundle/release/*.aab
