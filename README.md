@@ -1,11 +1,11 @@
 # PlayStore AssetForge Studio
 
-PlayStore AssetForge Studio es una aplicación web autónoma diseñada para preparar, redimensionar, comprimir y generar con IA todos los recursos gráficos necesarios para la ficha oficial de Google Play Store sin arriesgar rechazos en Google Play Console.
+Aplicación web autónoma de grado de producción diseñada para preparar, redimensionar, comprimir y generar con IA todos los recursos gráficos obligatorios para la ficha oficial de Google Play Store.
 
 ## Características Principales
-- **Presets Oficiales**: Dimensiones exactas para Ícono, Gráfico Destacado, Capturas de Teléfono/Tablet y Banner TV.
-- **Control Antirechazo**: Comprobación automática de canal alfa y cálculo de peso en MB en tiempo real.
-- **Simulador de Ficha**: Previsualización realista de cómo se verá la aplicación en la tienda oficial.
-- **Exportación en ZIP**: Generación simultánea de carpetas multilingües (`es-419` y `en-US`).
+- Presets oficiales (Icono, Gráfico Destacado, Capturas y Banner TV).
+- Generador de fondos procedurales e IA integrada.
+- Control anti-rechazo para canal alfa y peso en MB en tiempo real.
+- Exportación simultánea en carpetas multilingües (/es-419/ y /en-US/).
 
-Construido bajo los estándares de ZERCAM-25 Studio.
+Desarrollado y verificado bajo los estándares de ZERCAM-25 Studio.
