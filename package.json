@@ -2,7 +2,7 @@
   "name": "playstore-assetforge-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "PlayStore AssetForge Studio es una aplicación web profesional de grado de producción para preparar, redimensionar, comprimir y generar con IA todos los recursos gráficos oficiales para Google Play Console.",
+  "description": "Aplicación web autónoma de grado de producción para preparar, generar con IA local o procedural, redimensionar, comprimir y exportar todos los recursos gráficos obligatorios para Google Play Console.",
   "scripts": {
     "cap:sync": "npx cap sync android",
     "android:apk": "cd android && ./gradlew assembleDebug",
