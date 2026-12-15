@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="es" class="h-full"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PlayStore AssetForge Studio</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script><style>@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");body{font-family:'Plus Jakarta Sans',sans-serif;}</style></head><body class="h-full bg-slate-950 text-slate-100 flex flex-col overflow-hidden"><header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex items-center justify-between shrink-0"><div class="flex items-center space-x-3"><div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20"><i class="fa-solid fa-shapes text-lg"></i></div><div><h1 class="font-bold text-lg leading-tight tracking-tight text-white">AssetForge Studio</h1><p class="text-xs text-slate-400">Google Play Console Compliance & Generator</p></div></div><div class="flex items-center space-x-3"><button onclick="switchTab('editor')" id="btn-tab-editor" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium text-sm transition shadow-md shadow-indigo-600/30"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Estudio & Editor</button><button onclick="switchTab('preview')" id="btn-tab-preview" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 font-medium text-sm transition hover:bg-slate-700"><i class="fa-solid fa-mobile-screen mr-2"></i>Simulador Play Store</button><button onclick="exportZip()" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-medium text-sm transition hover:bg-emerald-500 shadow-md shadow-emerald-600/20"><i class="fa-solid fa-file-zipper mr-2"></i>Exportar ZIP Oficial</button></div></header><main class="flex-1 flex overflow-hidden"><section id="view-editor" class="flex-1 flex overflow-hidden"><div class="w-80 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0 overflow-y-auto p-4 space-y-6"><div class="space-y-2"><label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">1. Seleccionar Formato (Preset)</label><div class="grid grid-cols-1 gap-2" id="preset-list"></div></div><div class="space-y-2 pt-2 border-t border-slate-800"><label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">2. Imagen Fuente</label><div id="drop-zone" class="border-2 border-dashed border-slate-700 rounded-xl p-4 text-center cursor-pointer hover:border-indigo-500 transition bg-slate-950/50"><input type="file" id="file-input" accept="image/*" class="hidden"><i class="fa-solid fa-cloud-arrow-up text-2xl text-indigo-400 mb-2"></i><p class="text-xs text-slate-300 font-medium">Arrastra tu imagen o haz clic</p><p class="text-[10px] text-slate-500 mt-1">PNG, JPG o WEBP (Sin límite estricto)</p></div><button onclick="generateAiBg()" class="w-full mt-2 py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg transition flex items-center justify-center space-x-2 border border-slate-700"><i class="fa-solid fa-robot text-indigo-400"></i><span>Generar Fondo IA / Gradiente</span></button></div><div class="space-y-3 pt-2 border-t border-slate-800"><label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">3. Ajustes de Exportación</label><div class="flex items-center justify-between text-sm"><span class="text-slate-300">Fondo Opaco (Sin Alpha)</span><input type="checkbox" id="no-alpha" checked class="rounded bg-slate-800 border-slate-700 text-indigo-600 focus:ring-0 w-4 h-4 cursor-pointer"></div><div class="flex items-center justify-between text-sm"><span class="text-slate-300">Marco de Dispositivo</span><input type="checkbox" id="device-frame" checked class="rounded bg-slate-800 border-slate-700 text-indigo-600 focus:ring-0 w-4 h-4 cursor-pointer"></div><div class="space-y-1"><div class="flex justify-between text-xs text-slate-400"><span>Calidad / Compresión WebP</span><span id="quality-val">90%</span></div><input type="range" id="quality-range" min="50" max="100" value="90" class="w-full accent-indigo-600" oninput="updateQuality(this.value)"></div></div></div><div class="flex-1 bg-slate-950 flex flex-col items-center justify-center p-6 relative overflow-y-auto"><div class="absolute top-4 left-4 bg-slate-900 border border-slate-800 px-4 py-2 rounded-xl flex items-center space-x-4 text-xs"><div class="flex items-center space-x-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500" id="status-dot"></span><span id="status-text" class="font-medium text-slate-200">Listo para procesar</span></div><div class="h-4 w-px bg-slate-800"></div><span id="file-specs" class="text-slate-400">512 x 512 px • 0.0 MB</span></div><div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col items-center max-w-lg w-full"><div class="w-full aspect-[4/3] bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center relative border border-slate-800 shadow-inner" id="canvas-container"><canvas id="preview-canvas" class="max-w-full max-h-full object-contain"></canvas></div><div class="w-full mt-4 flex items-center justify-between"><div class="text-xs text-slate-400" id="preset-info">Ícono de Aplicación (Google Play)</div><button onclick="downloadCurrentAsset()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-medium transition shadow-md shadow-indigo-600/30"><i class="fa-solid fa-download mr-1.5"></i>Descargar Recurso</button></div></div></div></section><section id="view-preview" class="flex-1 bg-slate-950 hidden p-8 overflow-y-auto flex items-center justify-center"><div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl"><div class="bg-slate-900 px-6 py-4 border-b border-slate-800 flex items-center justify-between"><div class="flex items-center space-x-3"><div class="w-12 h-12 bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 flex items-center justify-center" id="store-icon-preview"><i class="fa-solid fa-gamepad text-indigo-400 text-xl"></i></div><div><h3 class="font-bold text-white text-sm">PixelCraft Adventure Studio</h3><p class="text-xs text-slate-400">Simulation & Strategy • Casual</p></div></div><span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold rounded-full">Instalado</span></div><div class="p-6 space-y-4"><div class="w-full aspect-[16/9] bg-slate-950 rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center" id="store-feature-preview"><i class="fa-solid fa-image text-slate-600 text-3xl"></i></div><div class="flex space-x-2 overflow-x-auto pb-2" id="store-screenshots-preview"></div><div class="space-y-2 pt-2"><div class="flex justify-between text-xs text-slate-400"><span>4.8 ★ (12.4K reseñas)</span><span>50M+ Descargas</span></div><p class="text-xs text-slate-300 leading-relaxed">Construye, explora y conquista mundos infinitos con gráficos optimizados para Google Play Store.</p></div></div></div></section></main><script>
+const presets = [
+  { id: 'icon', name: 'Ícono Oficial', w: 512, h: 512, desc: 'PNG 32-bit sin transparencia, 512x512 px' },
+  { id: 'feature', name: 'Gráfico Destacado', w: 1024, h: 500, desc: 'JPG o PNG de 1024x500 px' },
+  { id: 'phone', name: 'Captura Teléfono', w: 1080, h: 1920, desc: 'Vertical 9:16 (1080x1920 px)' },
+  { id: 'tablet', name: 'Captura Tablet 10"', w: 1920, h: 1200, desc: 'Horizontal 16:10 (1920x1200 px)' },
+  { id: 'tv', name: 'Banner Android TV', w: 1280, h: 720, desc: 'Banner de 1280x720 px' }
+];
+
+let currentPreset = presets[0];
+let uploadedImage = null;
+let currentQuality = 0.9;
+
+function initPresets() {
+  const container = document.getElementById('preset-list');
+  container.innerHTML = presets.map(p => `
+    <button onclick="selectPreset('${p.id}')" id="preset-${p.id}" class="w-full text-left p-3 rounded-xl border transition flex flex-col space-y-1 ${p.id === currentPreset.id ? 'bg-indigo-600/10 border-indigo-500 text-white' : 'bg-slate-950/40 border-slate-800 text-slate-300 hover:border-slate-700'}">
+      <div class="flex justify-between items-center text-xs font-bold">
+        <span>${p.name}</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${p.w}x${p.h}</span>
+      </div>
+      <p class="text-[10px] text-slate-400">${p.desc}</p>
+    </button>
+  `).join('');
+}
+
+function selectPreset(id) {
+  currentPreset = presets.find(p => p.id === id);
+  initPresets();
+  document.getElementById('preset-info').innerText = `${currentPreset.name} (${currentPreset.w} x ${currentPreset.h} px)`;
+  renderCanvas();
+}
+
+function switchTab(tab) {
+  const isEditor = tab === 'editor';
+  document.getElementById('view-editor').classList.toggle('hidden', !isEditor);
+  document.getElementById('view-preview').classList.toggle('hidden', isEditor);
+  document.getElementById('btn-tab-editor').className = isEditor ? 'px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium text-sm transition shadow-md shadow-indigo-600/30' : 'px-4 py-2 rounded-lg bg-slate-800 text-slate-300 font-medium text-sm transition hover:bg-slate-700';
+  document.getElementById('btn-tab-preview').className = !isEditor ? 'px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium text-sm transition shadow-md shadow-indigo-600/30' : 'px-4 py-2 rounded-lg bg-slate-800 text-slate-300 font-medium text-sm transition hover:bg-slate-700';
+}
+
+function updateQuality(val) {
+  currentQuality = val / 100;
+  document.getElementById('quality-val').innerText = val + '%';
+  renderCanvas();
+}
+
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-indigo-500'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-indigo-500'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('border-indigo-500');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', (e) => {
+  if (e.target.files.length) handleFile(e.target.files[0]);
+});
+
+function handleFile(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      uploadedImage = img;
+      renderCanvas();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function generateAiBg() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 1024, 1024);
+  grad.addColorStop(0, '#4f46e5');
+  grad.addColorStop(0.5, '#7c3aed');
+  grad.addColorStop(1, '#db2777');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 1024);
+  
+  ctx.fillStyle = 'rgba(255,255,255,0.1)';
+  for(let i=0; i<5; i++) {
+    ctx.beginPath();
+    ctx.arc(Math.random()*1024, Math.random()*1024, Math.random()*300+100, 0, Math.PI*2);
+    ctx.fill();
+  }
+  
+  const img = new Image();
+  img.onload = () => {
+    uploadedImage = img;
+    renderCanvas();
+  };
+  img.src = canvas.toDataURL('image/png');
+}
+
+function renderCanvas() {
+  const canvas = document.getElementById('preview-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = currentPreset.w;
+  canvas.height = currentPreset.h;
+
+  const noAlpha = document.getElementById('no-alpha').checked;
+  if (noAlpha) {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  } else {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  if (uploadedImage) {
+    const hRatio = canvas.width / uploadedImage.width;
+    const vRatio = canvas.height / uploadedImage.height;
+    const ratio = Math.max(hRatio, vRatio);
+    const centerShiftX = (canvas.width - uploadedImage.width * ratio) / 2;
+    const centerShiftY = (canvas.height - uploadedImage.height * ratio) / 2;
+    ctx.drawImage(uploadedImage, 0, 0, uploadedImage.width, uploadedImage.height, centerShiftX, centerShiftY, uploadedImage.width * ratio, uploadedImage.height * ratio);
+  } else {
+    ctx.fillStyle = '#1e1b4b';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#818cf8';
+    ctx.font = 'bold 36px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(currentPreset.name, canvas.width/2, canvas.height/2 - 20);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '20px sans-serif';
+    ctx.fillText(`${canvas.width} x ${canvas.height} px`, canvas.width/2, canvas.height/2 + 25);
+  }
+
+  const dataUrl = canvas.toDataURL('image/jpeg', currentQuality);
+  const head = dataUrl.substring(0, dataUrl.indexOf(',') + 1);
+  const sizeInBytes = Math.round((dataUrl.length - head.length) * 3 / 4);
+  const sizeInMb = (sizeInBytes / (1024 * 1024)).toFixed(2);
+  
+  document.getElementById('file-specs').innerText = `${canvas.width} x ${canvas.height} px • ${sizeInMb} MB`;
+  
+  const isValid = sizeInMb <= 15;
+  document.getElementById('status-dot').className = `w-2.5 h-2.5 rounded-full ${isValid ? 'bg-emerald-500' : 'bg-amber-500'}`;
+  document.getElementById('status-text').innerText = isValid ? 'Apto para Play Console' : 'Atención: Tamaño elevado';
+
+  // Actualizar simulador
+  if(currentPreset.id === 'icon') {
+    document.getElementById('store-icon-preview').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
+  } else if(currentPreset.id === 'feature') {
+    document.getElementById('store-feature-preview').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
+  } else {
+    const scContainer = document.getElementById('store-screenshots-preview');
+    if(!document.getElementById('sc-' + currentPreset.id)) {
+      const div = document.createElement('div');
+      div.id = 'sc-' + currentPreset.id;
+      div.className = 'w-24 aspect-[9/16] bg-slate-950 rounded-lg overflow-hidden border border-slate-800 shrink-0';
+      div.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
+      scContainer.appendChild(div);
+    } else {
+      document.getElementById('sc-' + currentPreset.id).innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
+    }
+  }
+}
+
+function downloadCurrentAsset() {
+  const canvas = document.getElementById('preview-canvas');
+  canvas.toBlob((blob) => {
+    saveAs(blob, `playstore_${currentPreset.id}_${currentPreset.w}x${currentPreset.h}.jpg`);
+  }, 'image/jpeg', currentQuality);
+}
+
+function exportZip() {
+  const zip = new JSZip();
+  const folderEs = zip.folder("es-419");
+  const folderEn = zip.folder("en-US");
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+
+  presets.forEach(p => {
+    canvas.width = p.w;
+    canvas.height = p.h;
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, p.w, p.h);
+    ctx.fillStyle = '#818cf8';
+    ctx.font = 'bold 32px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(p.name, p.w/2, p.h/2);
+    
+    const data = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
+    folderEs.file(`${p.id}.jpg`, data, {base64: true});
+    folderEn.file(`${p.id}.jpg`, data, {base64: true});
+  });
+
+  zip.generateAsync({type: "blob"}).then(content => {
+    saveAs(content, "playstore_assets_bundle.zip");
+  });
+}
+
+window.onload = () => {
+  initPresets();
+  renderCanvas();
+};
+
+window.addEventListener('error', (e) => window.parent?.postMessage({ type: 'zercam-preview-error', message: e.message }, '*'));
+</script></body></html>
